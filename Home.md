@@ -41,7 +41,11 @@ These tasks should correctly process both css and js assets. The build should re
 
 В блоке dependencies мы указали что нам нужен [gulp](https://www.npmjs.com/package/gulp) и тут же будем прописывать все наши плагины. 
 
-[gulp-csso](https://www.npmjs.com/package/gulp-csso) — нужен для сжатия CSS кода. [CSS minifier](https://www.npmjs.com/package/csso) выполняет три рода преобразований: очистка (удаление лишнего), сжатие (замена более сокращенной формой) и реструктуризации (слияние деклараций, наборов правил и так далее). В результате ваш CSS становится намного меньше.
+* [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps) — возьмем для генерации css sourscemaps, которые будут помогать нам при отладке кода. Все плагины между sourcemaps.init() и sourcemaps.write() должны иметь поддержку gulp-sourcemaps. Вы можете найти список таких плагинов на [wiki](https://github.com/floridoo/gulp-sourcemaps/wiki/Plugins-with-gulp-sourcemaps-support). 
+* [gulp-sass](https://www.npmjs.com/package/gulp-sass) — для компиляции нашего SCSS кода. Такая штука как [LibSass](http://sass-lang.com/libsass) - это С/C++ порт компилятора для SASS. Плагин gulp-sass использует именно его. Теперь для компиляции SASS/SCSS кода — не нужно тащить в проект руби, с нужными бандлами. Теперь мы можем использовать SASS в нативном node окружении. 
+* [gulp-csso](https://www.npmjs.com/package/gulp-csso) — нужен для сжатия CSS кода. [CSS minifier](https://www.npmjs.com/package/csso) выполняет три рода преобразований: очистка (удаление лишнего), сжатие (замена более сокращенной формой) и реструктуризации (слияние деклараций, наборов правил и так далее). В результате ваш CSS становится намного меньше.
+* [gulp-uglify](https://www.npmjs.com/package/gulp-uglify) — будет сжимать наш JS
+
 
 ***
 
