@@ -323,3 +323,4 @@ gulpfile.js
 разное
 * [Сравнение эффективности минимизаторов CSS- и JavaScript-кода (Сентябрь 2013): Хаб](https://habrahabr.ru/post/193556/)
 * [Самые нужные плагины для Grunt: Хаб](https://habrahabr.ru/post/251157/)
+* [Introduction to JavaScript Source Maps](https://www.html5rocks.com/en/tutorials/developertools/sourcemaps/)
