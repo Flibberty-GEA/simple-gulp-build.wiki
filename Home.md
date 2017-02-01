@@ -143,7 +143,7 @@ gulpfile.js
 >             });
 
 Посмотрим что тут происходит:
-* **gulp.src(path.src.allJs)** - вспоминаем, в переменной **path.src.allJs** мы храним путь `'src/js/**/*.js'`. /Синтаксис `js/**/*.js` означает - взять все файлы с расширением .js из папки и из вложенных каталогов
+* **gulp.src(path.src.allJs)** - вспоминаем, в переменной **path.src.allJs** мы храним путь `'src/js/**/*.js'`. Синтаксис `js/**/*.js` означает - взять все файлы с расширением .js из папки и из вложенных каталогов
 * **.pipe(concatJs('all.js'))** - воспользуемся gulp-concat для конкатинации всех файлов js в один большой all.js
 * **.pipe(sourcemaps.init())** - инициализируем sourcemap
 * **.pipe(uglify())** - используем gulp-uglify для компрессии нашего js
@@ -159,6 +159,84 @@ gulpfile.js
 ## Собираем стили
 
 Напишем задачу для сборки нашего SCSS:
+>             gulp.task('scss:build', function () {
+>                 gulp.src(path.src.style)
+>                     .pipe(sourcemaps.init())
+>                     .pipe(sass())
+>                     .pipe(cssomin())
+>                     .pipe(sourcemaps.write())
+>                     .pipe(gulp.dest(path.build.css))
+>                     .pipe(reload({stream: true}));
+>             });
+
+Посмотрим что тут происходит:
+* gulp.src(path.src.style) - выберем наш main.scss
+* .pipe(sourcemaps.init()) - инициализируем sourcemap
+* .pipe(sass()) - скомпилируем
+* .pipe(cssomin()) - минимизируем
+* .pipe(sourcemaps.write()) - пропишем карты
+* .pipe(gulp.dest(path.build.css)) - и в build
+* .pipe(reload({stream: true})) - и перезагрузим сервер
+
+Со стилями я поступаю так же как и с js, но только вместо конкатенатора — использую встроенный в SCSS импорт. 
+п.с. может возникнуль проблема с импортом css файлов инлайн. Как оказалось, gulp-sass не умеет этого делать, и на выходе дает простой CSS импорт. Было решение с помощью плагина [gulp-minify-css](https://www.npmjs.com/package/gulp-minify-css), который заменяет CSS импорт на содержимое файла. Но на сегодняшний день gulp-minify-css - deprecated. Следует поискать решение.
+
+Наш main.scss будет выглядеть так:
+>             /*
+>              * Third Party
+>              */
+>             @import "../../bower_components/normalize.css/normalize.css";
+>             
+>             /*
+>              * Custom
+>              */
+>             @import "partials/app";
+
+Таким способом получается легко управлять порядком подключения стилей. 
+
+Проверим наш таск, запустив
+> gulp scss:build
+
+## Изменения файлов
+
+Чтобы не лазить все время в консоль давайте попросим gulp каждый раз при изменении какого то файла запускать нужную задачу. Для этого напишет такой таск:
+>             gulp.task('watch', function(){
+>                 watch([path.watch.html], function(event, cb) {
+>                     gulp.start('html:build');
+>                 });
+>                 watch([path.watch.style], function(event, cb) {
+>                     gulp.start('scss:build');
+>                 });
+>                 watch([path.watch.js], function(event, cb) {
+>                     gulp.start('js:build');
+>                 });
+>             });
+
+С понимаем не должно возникнуть проблем. Мы просто идем по нашим путям определенным в переменной path, и в функции вызывающейся при изменении файла — просим запустить нужный нам таск.
+
+Попробуйте запустить в консоли:
+> gulp watch
+
+И поменяйте разные файлы. Ну не круто ли?
+
+## Веб сервер
+
+Что бы насладиться чудом livereload — нам необходимо создать себе локальный веб-сервер. Для этого напишем следующий простой таск:
+>             gulp.task('webserver', function () {
+>                 browserSync(config);
+>             });
+
+Тут мы просто запустим livereload сервер с настройками, которые мы определили в объекте **config**. К тому же gulp вежливо откроет наш проект в браузере, а в консоль напишет ссылки на локальный сервер, и на тунель, который мы можем скинуть заказчику для демонстрации.
+
+## Финальный аккорд
+
+Последним делом — мы определим дефолтный таск, который будет запускать всю нашу сборку. 
+> gulp.task('default', ['build', 'webserver', 'watch']);
+
+Теперь выполним в консоли
+> gulp
+
+И вуаля. Заготовка для вашего проекта готова и ждет вас.
 
 ***
 
@@ -169,6 +247,7 @@ gulpfile.js
 * [Приятная сборка frontend проекта: Хаб](https://habrahabr.ru/post/250569/)
 
 про NPM
+* [10 привычек довольного node.js разработчика: Хаб](https://habrahabr.ru/company/Voximplant/blog/277707/)
 * [npm для простых смертных: Хаб](https://habrahabr.ru/post/243335/)
 * [Шпаргалка по пакетному менеджеру NPM: Хаб](https://habrahabr.ru/post/133363/)
 * [Несколько полезностей по работе с NPM: Хаб](https://habrahabr.ru/post/206678/)
