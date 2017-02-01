@@ -83,6 +83,14 @@ Gulp -это таск-раннер, позволяющий автоматизи�
 
 ***
 
+## Структура проекта
+
+Это очень спорный момент. Конечно проекты бывают разные, так же как и предпочтения разработчиков. Стоит только взглянуть на сайт [yeoman.io](http://yeoman.io/generators/) (кстати это очень классный инструмент, который предоставляет большое кол-во заготовленных основ для проекта со всякими плюшками. Однозначно стоит присмотреться к нему). Мы не будем ничего выдумывать и сделаем самую простую структуру. 
+
+//TODO описание структуры
+
+***
+
 Теперь все готово к настройке нашего сборщика, так что let's rock!
 
 ## Gulpfile.js
@@ -93,40 +101,88 @@ Gulp -это таск-раннер, позволяющий автоматизи�
 
 gulpfile.js
 
->         'use strict';
->         
->         var gulp = require('gulp'),
->             cssomin = require('gulp-csso')
+>             'use strict';
+>             
+>             var gulp = require('gulp'),
+>                 sourcemaps = require('gulp-sourcemaps'),
+>                 sass = require('gulp-sass'),
+>                 cssomin = require('gulp-csso'),
+>                 uglify = require('gulp-uglify'),
+>                 concatJs = require('gulp-concat'),
+>                 browserSync = require("browser-sync"),
+>                 watch = require('gulp-watch'),
+>                 reload = browserSync.reload;
 
 Конечно, не обязательно делать это именно так. Существует плагин [gulp-load-plugins](https://www.npmjs.com/package/gulp-load-plugins) который позволяет не писать всю эту лапшу из require. Но мне нравится когда я четко вижу что и где подключается, и при желании могу это отключить. По этому пишу по старинке.
 
 Так же создадим js объект в который пропишем все нужные нам пути, чтобы при необходимости легко в одном месте их редактировать:
+>             var path = {
+>                 build: {
+>                     html: 'build/',
+>                     js: 'build/js/',
+>                     css: 'build/css/'
+>                 },
+>                 src: {
+>                     html: 'src/*.html',
+>                     js: 'src/js/main.js',
+>                     allJs: 'src/js/**/*.js',
+>                     style: 'src/style/main.scss'
+>                 },
+>                 watch: {
+>                     html: 'src/**/*.html',
+>                     js: 'src/js/**/*.js',
+>                     style: 'src/style/**/*.scss'
+>                 }
+>             };
 
->         var path = {
->             build: {
->                 html: 'build/',
->                 js: 'build/js/',
->                 css: 'build/css/'
->             },
->             src: {
->                 html: 'src/*.html',
->                 js: 'src/js/main.js',
->                 style: 'src/style/main.scss'
->             },
->             clean: './build'
->         };
+Посмотрим что тут происходит:
+* build: { - тут мы укажем куда складывать готовые после сборки файлы
+* src: { - пути откуда брать исходники
+* html: 'src/*.html', - синтаксис src/*.html говорит gulp что мы хотим взять все файлы с расширением .html
+* js: 'src/style/main.js', - в стилях нам понадобятся только main файлы
+img: 'src/js/**/*.js', - синтаксис js/**/*.js означает - взять все файлы с расширением .js из папки и из вложенных каталогов
+* watch: { - тут мы укажем, за изменением каких файлов мы хотим наблюдать
 
-Создадим переменную с настройками нашего dev сервера:
+## Собираем html
 
->         var config = {
->             server: {
->                 baseDir: "./build"
->             },
->             tunnel: true,
->             host: 'localhost',
->             port: 9000,
->             logPrefix: "APP_LOGGER"
->         };
+Напишем таск для сборки html:
+>             gulp.task('html:build', function () {
+>                 gulp.src(path.src.html)
+>                     .pipe(gulp.dest(path.build.html))
+>                     .pipe(reload({stream: true}));
+>             });
+
+Посмотрим что тут происходит:
+* **gulp.src(path.src.html)** - выберем файлы по нужному пути.
+* **.pipe(gulp.dest(path.build.html))** - выплюнем их в папку build
+* **.pipe(reload({stream: true}))** - и перезагрузим наш сервер для обновлений
+
+В папке src/ — создадим файлы index.html следующего содержания
+>             <!DOCTYPE html>
+>             <html>
+>             <head lang="ru">
+>                 <meta charset="UTF-8">
+>                 <link rel="stylesheet" href="css/main.css">
+>                 <script src="js/all.js"></script>
+>                 <title>Я собираю проекты как рок звезда</title>
+>             </head>
+>             <body>
+>             <section class="header">
+>                 Header
+>             </section>
+>             
+>             <section class="content">
+>                 Content
+>             </section>
+>             
+>             <section class="header">
+>                 Footer
+>             </section>
+>             </body>
+>             </html>
+
+Осталось перейти в консоль и запустить наш таск командой:
+> gulp html:build
 
 ## Собираем javascript
 
@@ -226,7 +282,18 @@ gulpfile.js
 >                 browserSync(config);
 >             });
 
-Тут мы просто запустим livereload сервер с настройками, которые мы определили в объекте **config**. К тому же gulp вежливо откроет наш проект в браузере, а в консоль напишет ссылки на локальный сервер, и на тунель, который мы можем скинуть заказчику для демонстрации.
+Тут мы просто запустим livereload сервер с настройками, которые мы сейчас определим в объекте **config**. К тому же gulp вежливо откроет наш проект в браузере, а в консоль напишет ссылки на локальный сервер, и на тунель, который мы можем скинуть заказчику для демонстрации.
+
+Создадим переменную с настройками нашего dev сервера:
+>             var config = {
+>                 server: {
+>                     baseDir: "./build"
+>                 },
+>                 tunnel: true,
+>                 host: 'localhost',
+>                 port: 9000,
+>                 logPrefix: "APP_LOGGER"
+>             };
 
 ## Финальный аккорд
 
