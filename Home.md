@@ -70,8 +70,10 @@ Gulp -это таск-раннер, позволяющий автоматизи�
 
 * [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps) — возьмем для генерации css sourscemaps, которые будут помогать нам при отладке кода. Все плагины между sourcemaps.init() и sourcemaps.write() должны иметь поддержку gulp-sourcemaps. Вы можете найти список таких плагинов на [wiki](https://github.com/floridoo/gulp-sourcemaps/wiki/Plugins-with-gulp-sourcemaps-support). 
 * [gulp-sass](https://www.npmjs.com/package/gulp-sass) — для компиляции нашего SCSS кода. Такая штука как [LibSass](http://sass-lang.com/libsass) - это С/C++ порт компилятора для SASS. Плагин gulp-sass использует именно его. Теперь для компиляции SASS/SCSS кода — не нужно тащить в проект руби, с нужными бандлами. Теперь мы можем использовать SASS в нативном node окружении. [Wiki](https://uk.wikipedia.org/wiki/Sass) и офф. [гайд](https://sass-scss.ru/guide/) на русском языке.
-* [gulp-csso](https://www.npmjs.com/package/gulp-csso) — нужен для сжатия CSS кода. [CSS minifier](https://www.npmjs.com/package/csso) выполняет три рода преобразований: очистка (удаление лишнего), сжатие (замена более сокращенной формой) и реструктуризации (слияние деклараций, наборов правил и так далее). В результате ваш CSS становится намного меньше.
+* [gulp-csso](https://www.npmjs.com/package/gulp-csso) — нужен для сжатия CSS кода. [CSS minifier](https://www.npmjs.com/package/csso) выполняет три рода преобразований: очистка (удаление лишнего), сжатие (замена более сокращенной формой) и реструктуризации (слияние деклараций, наборов правил и так далее). В результате ваш CSS становится намного меньше. 
 * [gulp-uglify](https://www.npmjs.com/package/gulp-uglify) — будет сжимать наш JS.
+* [browser-sync](https://www.npmjs.com/package/browser-sync) — с помощью этого плагина мы можем легко развернуть локальный dev сервер с блэкджеком и livereload, а так же с его помощью мы сможем сделать тунель на наш localhost, что бы легко демонстрировать верстку заказчику
+* [gulp-watch](https://www.npmjs.com/package/gulp-watch) — ,удет нужен для наблюдения за изменениями файлов. Краеугольный камень в плагинной системе Gulp. Следит за всеми указанными файлами или целыми директориями и в случае каких-либо изменений выполняет описанные в конфигурациях таски. В Gulp есть встроенный watch, но с ним могут возникнуть некоторые проблемы, в частности он не увидит вновь созданные файлы, и прийдется его перезапускать (Проверить, возможно в новых версиях gulp это поправили). Этот gulp-watch решил проблему.
 
 
 ***
@@ -128,10 +130,17 @@ gulpfile.js
 ***
 
 Источники:
-[Приятная сборка frontend проекта: Хаб](https://habrahabr.ru/post/250569/)
-[Сравнение эффективности минимизаторов CSS- и JavaScript-кода (Сентябрь 2013): Хаб](https://habrahabr.ru/post/193556/)
-по NPM
-[npm для простых смертных: Хаб](https://habrahabr.ru/post/243335/)
-[Шпаргалка по пакетному менеджеру NPM: Хаб](https://habrahabr.ru/post/133363/)
-[Несколько полезностей по работе с NPM: Хаб](https://habrahabr.ru/post/206678/)
-[Создание npm-пакета: Хаб](https://habrahabr.ru/post/177465/)
+
+про Gulp
+* [Самые нужные плагины для Gulp: Хаб](https://habrahabr.ru/post/252745/)
+* [Приятная сборка frontend проекта: Хаб](https://habrahabr.ru/post/250569/)
+
+про NPM
+* [npm для простых смертных: Хаб](https://habrahabr.ru/post/243335/)
+* [Шпаргалка по пакетному менеджеру NPM: Хаб](https://habrahabr.ru/post/133363/)
+* [Несколько полезностей по работе с NPM: Хаб](https://habrahabr.ru/post/206678/)
+* [Создание npm-пакета: Хаб](https://habrahabr.ru/post/177465/)
+
+разное
+* [Сравнение эффективности минимизаторов CSS- и JavaScript-кода (Сентябрь 2013): Хаб](https://habrahabr.ru/post/193556/)
+* [Самые нужные плагины для Grunt: Хаб](https://habrahabr.ru/post/251157/)
