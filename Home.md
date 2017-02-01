@@ -124,6 +124,20 @@ gulpfile.js
 >             logPrefix: "APP_LOGGER"
 >         };
 
+## Собираем javascript
+
+Таск по сборке скриптов будет выглядеть так:
+
+>             gulp.task('js:build', function () {
+>                 gulp.src(path.src.allJs)
+>                     .pipe(concatJs('all.js'))
+>                     .pipe(sourcemaps.init())
+>                     .pipe(uglify())
+>                     .pipe(sourcemaps.write())
+>                     .pipe(gulp.dest(path.build.js))
+>                     .pipe(reload({stream: true}));
+>             });
+
 ## Собираем стили
 
 Напишем задачу для сборки нашего SCSS:
