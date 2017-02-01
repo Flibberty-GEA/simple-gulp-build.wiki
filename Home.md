@@ -3,6 +3,7 @@ A clean gulp build should be set up. This build should be able to support the fo
 * file concatenation
 * fingerprintig
 * watching for changes and rebuilding
+
 These tasks should correctly process both css and js assets. The build should result in a single fingerprinted artifact for each type of assets.
 
 Gulp -это таск-раннер, позволяющий автоматизировать многие повседневные задачи вроде сжатия изображений и минификации css-файлов.
