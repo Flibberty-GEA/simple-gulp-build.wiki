@@ -30,6 +30,7 @@ Gulp -это таск-раннер. Таск-менеджер — небольш
 про Gulp
 * [Самые нужные плагины для Gulp: Хаб](https://habrahabr.ru/post/252745/)
 * [Приятная сборка frontend проекта: Хаб](https://habrahabr.ru/post/250569/)
+* [Простое и удобное gulp‑окружение для разработки html5‑игры меньше, чем за 5 минут](http://frontender.info/getting-started-with-gulp-2/)
 
 про NPM
 * [10 привычек довольного node.js разработчика: Хаб](https://habrahabr.ru/company/Voximplant/blog/277707/)
